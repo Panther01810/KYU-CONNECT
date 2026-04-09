@@ -563,5 +563,5 @@ const createPost = async (content) => {
 
 ---
 
-**Last Updated**: 2024
+**Last Updated**: 2026
 **Version**: 1.0

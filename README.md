@@ -211,4 +211,4 @@ KYU CONNECT MOCKUP/
 
 **Created by**: PantherX Webtech | **Developer**: James Masika  
 **Version**: 1.0 | **License**: Proprietary  
-**© 2024 KYU CONNECT - All rights reserved**
+**© 2026 KYU CONNECT - All rights reserved**
