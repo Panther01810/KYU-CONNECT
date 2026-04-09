@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assistant - KYU CONNECT</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 12px 20px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            z-index: 1000;
+            animation: slideIn 0.3s ease-out;
+        }
+        .notification.success { background: #28a745; }
+        .notification.error { background: #dc3545; }
+        .notification.info { background: #17a2b8; }
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="content-section">
+        <div class="feed-card">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; align-items: center;">
+                <div>
+                    <h3><i class="fas fa-robot"></i> AI Mingle Assistant</h3>
+                    <p style="color: var(--text-light); max-width: 580px;">Get personalized dating advice, conversation starters, and profile optimization tips from our AI assistant.</p>
+                </div>
+                <button class="btn-primary" onclick="document.querySelector('.status-composer textarea').focus();"><i class="fas fa-robot"></i> Ask AI</button>
+            </div>
+        </div>
+
+        <div class="stories">
+            <div class="story-item">
+                <div class="story-avatar">AI</div>
+                <strong>AI Tips</strong>
+                <p style="font-size:0.85em;color:var(--text-light);">Profile optimization guide.</p>
+            </div>
+            <div class="story-item">
+                <div class="story-avatar">💬</div>
+                <strong>Chat Starters</strong>
+                <p style="font-size:0.85em;color:var(--text-light);">Icebreakers that work.</p>
+            </div>
+            <div class="story-item">
+                <div class="story-avatar">🛡️</div>
+                <strong>Safety First</strong>
+                <p style="font-size:0.85em;color:var(--text-light);">Online dating safety tips.</p>
+            </div>
+            <div class="story-item">
+                <div class="story-avatar">💕</div>
+                <strong>Match Making</strong>
+                <p style="font-size:0.85em;color:var(--text-light);">Finding compatibility.</p>
+            </div>
+            <div class="story-item">
+                <div class="story-avatar">📈</div>
+                <strong>Success Stories</strong>
+                <p style="font-size:0.85em;color:var(--text-light);">Real connection stories.</p>
+            </div>
+        </div>
+
+        <div class="status-composer">
+            <textarea placeholder="Ask the AI assistant anything about dating, profiles, or connections..."></textarea>
+            <div class="composer-actions">
+                <button class="btn-primary" onclick="askAI(event)"><i class="fas fa-robot"></i> Ask AI</button>
+            </div>
+        </div>
+
+        <div class="feed-card" id="feed-list">
+            <div class="post-card">
+                <div class="post-header">
+                    <div class="post-avatar">AI</div>
+                    <div class="post-author">
+                        <strong>AI Assistant</strong>
+                        <span>Online · System</span>
+                    </div>
+                </div>
+                <div class="post-body">👋 Hi! I'm your AI dating assistant. I'm here to help with:
+• <strong>Profile Tips:</strong> Write a compelling bio and choose great photos
+• <strong>Conversation Starters:</strong> Icebreakers that lead to real connections
+• <strong>Dating Advice:</strong> Navigate the dating world confidently
+• <strong>Safety Guidance:</strong> Stay safe while meeting new people
+• <strong>Matching Tips:</strong> Find compatible connections
+
+Ask me anything! Just type your question below.</div>
+                <div class="post-actions">
+                    <button class="feed-action-button" onclick="likeAIResponse(this)"><i class="fas fa-heart"></i> Helpful</button>
+                    <button class="feed-action-button" onclick="shareAIResponse(this)"><i class="fas fa-share"></i> Share</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h3><i class="fas fa-brain"></i> AI-Powered Dating Insights</h3>
+            <p style="color: var(--text-light); margin-bottom: 20px;">Connect with fellow AI enthusiasts and get smart dating advice.</p>
+            <div class="mingle-cards">
+                <div class="profile-card">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&h=200&fit=crop" alt="Profile">
+                    <h4>Alex T.</h4>
+                    <div class="age-location">22 • AI Student</div>
+                    <div class="bio">Building AI chatbots and studying machine learning patterns in social connections.</div>
+                    <div class="interests">
+                        <div class="interest-tag">AI</div>
+                        <div class="interest-tag">ML</div>
+                        <div class="interest-tag">Tech</div>
+                    </div>
+                    <button class="feed-action-button" onclick="likeProfile(this)"><i class="fas fa-heart"></i> Follow</button>
+                </div>
+                <div class="profile-card">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&h=200&fit=crop" alt="Profile">
+                    <h4>Sara M.</h4>
+                    <div class="age-location">21 • Data Science</div>
+                    <div class="bio">Using data to understand human connections and optimize matching algorithms.</div>
+                    <div class="interests">
+                        <div class="interest-tag">Data</div>
+                        <div class="interest-tag">Analytics</div>
+                        <div class="interest-tag">Psychology</div>
+                    </div>
+                    <button class="feed-action-button" onclick="likeProfile(this)"><i class="fas fa-heart"></i> Follow</button>
+                </div>
+                <div class="profile-card">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop" alt="Profile">
+                    <h4>Mike R.</h4>
+                    <div class="age-location">23 • Robotics</div>
+                    <div class="bio">Exploring how AI can enhance social interactions and emotional intelligence.</div>
+                    <div class="interests">
+                        <div class="interest-tag">Robotics</div>
+                        <div class="interest-tag">AI Ethics</div>
+                        <div class="interest-tag">Innovation</div>
+                    </div>
+                    <button class="feed-action-button" onclick="likeProfile(this)"><i class="fas fa-heart"></i> Follow</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/ai.js"></script>
+    <script>
+        function likeProfile(button) {
+            button.innerHTML = '<i class="fas fa-check"></i> Following';
+            button.style.color = '#28a745';
+        }
+    </script>
+</body>
+</html>
